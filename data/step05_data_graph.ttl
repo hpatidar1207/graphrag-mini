@@ -1,0 +1,44 @@
+@prefix ex: <http://example.org/geopolitics/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:Ladakh a ex:Region ;
+    ex:faces ex:Tibet ;
+    ex:hasCapital ex:NewDelhi ;
+    ex:name "Ladakh" ;
+    ex:partOf ex:India .
+
+ex:China a ex:Country ;
+    ex:hasCapital ex:Beijing ;
+    ex:hasRegion ex:Tibet ;
+    ex:name ex:Beijing,
+        "China" .
+
+ex:India a ex:Country ;
+    ex:borders ex:China,
+        ex:Pakistan ;
+    ex:hasCapital ex:NewDelhi,
+        ex:Tibet ;
+    ex:name "India" .
+
+ex:Islamabad a ex:Capital ;
+    ex:name "Islamabad" .
+
+ex:Pakistan a ex:Country ;
+    ex:hasCapital ex:Islamabad ;
+    ex:name "Pakistan" .
+
+ex:Beijing a ex:Capital ;
+    ex:name "Beijing" .
+
+ex:NewDelhi a ex:Capital ;
+    ex:name "New Delhi" .
+
+ex:Region a owl:Class .
+
+ex:Capital a owl:Class .
+
+ex:Country a owl:Class .
+
+ex:Tibet a ex:Region ;
+    ex:name "Tibet" .
+

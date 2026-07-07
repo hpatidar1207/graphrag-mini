@@ -1,0 +1,13 @@
+A knowledge graph stores knowledge as entities and relationships. The most basic structure is a triple: subject, predicate, object. For example, India borders China.
+
+A property graph stores data as nodes and relationships. Nodes can have labels and properties. Relationships can also have properties. Neo4j uses the property graph model.
+
+RDF is a standard graph data model. RDF also uses triples, but the subject, predicate and object are represented using URI references or literals.
+
+An ontology defines the schema of knowledge. It defines classes, properties, domains and ranges. For example, Country can be a class, and hasCapital can be a property from Country to Capital.
+
+SHACL validates RDF data. It checks whether the data follows rules. For example, a Country must have exactly one Capital, and name must be a string.
+
+RAG means Retrieval Augmented Generation. In RAG, documents are split into chunks. Each chunk is converted into an embedding. When a user asks a question, the question is also converted into an embedding. The most similar chunks are retrieved and passed to the LLM as context.
+
+GraphRAG combines graph retrieval with LLM generation. Instead of only retrieving text chunks, GraphRAG can retrieve entities, relationships, paths and communities from a graph. This helps the LLM answer using structured knowledge.

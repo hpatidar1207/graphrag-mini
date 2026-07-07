@@ -1,0 +1,34 @@
+@prefix ex: <http://example.org/geopolitics/> .
+
+ex:Ladakh a ex:Region ;
+    ex:faces ex:Tibet ;
+    ex:name "Ladakh" ;
+    ex:partOf ex:India .
+
+ex:Beijing a ex:Capital ;
+    ex:name "Beijing" .
+
+ex:China a ex:Country ;
+    ex:hasCapital ex:Beijing ;
+    ex:hasRegion ex:Tibet ;
+    ex:name "China" .
+
+ex:India a ex:Country ;
+    ex:borders ex:China,
+        ex:Pakistan ;
+    ex:hasCapital ex:NewDelhi ;
+    ex:name "India" .
+
+ex:Islamabad a ex:Capital ;
+    ex:name "Islamabad" .
+
+ex:NewDelhi a ex:Capital ;
+    ex:name "New Delhi" .
+
+ex:Pakistan a ex:Country ;
+    ex:hasCapital ex:Islamabad ;
+    ex:name "Pakistan" .
+
+ex:Tibet a ex:Region ;
+    ex:name "Tibet" .
+

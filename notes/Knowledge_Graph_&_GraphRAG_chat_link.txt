@@ -1,0 +1,8 @@
+
+
+"""
+Knowledge graph and GraphRAG ChatGPT link 
+
+https://chatgpt.com/share/6a4cc43c-b290-83ee-8c77-bd521c80ea20
+
+"""

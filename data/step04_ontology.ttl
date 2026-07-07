@@ -1,0 +1,67 @@
+@prefix ex: <http://example.org/geopolitics/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Ladakh a ex:Region ;
+    ex:faces ex:Tibet ;
+    ex:name "Ladakh" ;
+    ex:partOf ex:India .
+
+ex:borders a owl:ObjectProperty ;
+    rdfs:domain ex:Country ;
+    rdfs:range ex:Country .
+
+ex:faces a owl:ObjectProperty ;
+    rdfs:domain ex:Region ;
+    rdfs:range ex:Region .
+
+ex:hasCapital a owl:ObjectProperty ;
+    rdfs:domain ex:Country ;
+    rdfs:range ex:Capital .
+
+ex:hasRegion a owl:ObjectProperty ;
+    rdfs:domain ex:Country ;
+    rdfs:range ex:Region .
+
+ex:name a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+ex:partOf a owl:ObjectProperty ;
+    rdfs:domain ex:Region ;
+    rdfs:range ex:Country .
+
+ex:Beijing a ex:Capital ;
+    ex:name "Beijing" .
+
+ex:China a ex:Country ;
+    ex:hasCapital ex:Beijing ;
+    ex:hasRegion ex:Tibet ;
+    ex:name "China" .
+
+ex:India a ex:Country ;
+    ex:borders ex:China,
+        ex:Pakistan ;
+    ex:hasCapital ex:NewDelhi ;
+    ex:name "India" .
+
+ex:Islamabad a ex:Capital ;
+    ex:name "Islamabad" .
+
+ex:NewDelhi a ex:Capital ;
+    ex:name "New Delhi" .
+
+ex:Pakistan a ex:Country ;
+    ex:hasCapital ex:Islamabad ;
+    ex:name "Pakistan" .
+
+ex:Tibet a ex:Region ;
+    ex:name "Tibet" .
+
+ex:Capital a owl:Class .
+
+ex:Region a owl:Class .
+
+ex:Country a owl:Class .
+

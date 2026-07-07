@@ -1,0 +1,49 @@
+@prefix ex: <http://example.org/geopolitics/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:CountryShape a sh:NodeShape ;
+    sh:property ex:CountryBorderShape,
+        ex:CountryCapitalShape,
+        ex:CountryNameShape ;
+    sh:targetClass ex:Country .
+
+ex:HasCapitalSubjectShape a sh:NodeShape ;
+    sh:class_ ex:Country ;
+    sh:targetSubjectsOf ex:hasCapital .
+
+ex:RegionShape a sh:NodeShape ;
+    sh:property ex:RegionFacesShape,
+        ex:RegionNameShape,
+        ex:RegionPartOfShape ;
+    sh:targetClass ex:Region .
+
+owl:Class rdfs:subClassOf rdfs:Class .
+
+owl:DatatypeProperty rdfs:subClassOf rdf:Property .
+
+ex:CountryBorderShape sh:class_ ex:Country ;
+    sh:path ex:borders .
+
+ex:CountryCapitalShape sh:class_ ex:Capital ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:hasCapital .
+
+ex:CountryNameShape sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:path ex:name .
+
+ex:RegionFacesShape sh:class_ ex:Region ;
+    sh:path ex:faces .
+
+ex:RegionNameShape sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:path ex:name .
+
+ex:RegionPartOfShape sh:class_ ex:Country ;
+    sh:path ex:partOf .
+
